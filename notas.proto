@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package gerencia_notas;
+
+service GerenciadorNotas {
+    // Métodos unários
+    rpc AdicionarNota(Nota) returns (Resultado);
+    rpc ConsultarNota(AlunoRequest) returns (Nota);
+    rpc CalcularMedia(AlunoRequest) returns (Resultado);
+
+    // --- DESAFIO: Server-Side Streaming ---
+    rpc ListarNotasAluno(AlunoRequest) returns (stream Nota);
+}
+
+// Mensagens
+message AlunoRequest {
+    string ra = 1;
+}
+
+message Nota {
+    string ra = 1;
+    string cod_disciplina = 2;
+    double nota = 3;
+}
+
+message Resultado {
+    bool sucesso = 1;
+    string mensagem = 2;
+}
